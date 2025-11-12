@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    /* ====== File Layout ====== */
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    /* ====== Module & Target ====== */
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+
+    /* ====== Type Definitions ====== */
+    "types": ["node"],
+
+    /* ====== Features ====== */
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+
+    /* ====== Source & Declarations ====== */
+    "sourceMap": true,
+    "declaration": false,
+    "declarationMap": false,
+
+    /* ====== Type Checking ====== */
+    "strict": true,
+    "noImplicitAny": false,
+
+    /* ====== Project Behavior ====== */
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules"]
+}
