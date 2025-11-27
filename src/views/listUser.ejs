@@ -86,49 +86,39 @@
     </style>
   </head>
   <body>
-    <div class="container">
-      <h2>📋 Danh sách người dùng</h2>
+    <div>
+      <h3>Users</h3>
 
-      <div class="header-actions">
-        <a href="/" class="btn btn-primary">🏠 Trang chủ</a>
-        <a href="/add" class="btn btn-success">➕ Thêm người dùng mới</a>
-      </div>
+      <p><a href="/add">Create user</a> | <a href="/">Home</a></p>
 
       <% if (users && users.length > 0) { %>
-      <table>
+      <table style="width: 100%; border-collapse: collapse;">
         <thead>
           <tr>
-            <th>👤 Tên</th>
-            <th>📧 Email</th>
-            <th>📍 Địa chỉ</th>
-            <th>⚙️ Thao tác</th>
+            <th style="border-bottom: 1px solid #ccc; padding: 6px; text-align:left">Email</th>
+            <th style="border-bottom: 1px solid #ccc; padding: 6px; text-align:left">First Name</th>
+            <th style="border-bottom: 1px solid #ccc; padding: 6px; text-align:left">Last Name</th>
+            <th style="border-bottom: 1px solid #ccc; padding: 6px; text-align:left">Address</th>
+            <th style="border-bottom: 1px solid #ccc; padding: 6px; text-align:left">Action</th>
           </tr>
         </thead>
         <tbody>
           <% users.forEach(user => { %>
           <tr>
-            <td><%= user.firstName %> <%= user.lastName %></td>
-            <td><%= user.email %></td>
-            <td><%= user.address %></td>
-            <td>
-              <a href="/users/edit/<%= user._id %>" class="btn btn-primary"
-                >✏️ Sửa</a
-              >
-              <a
-                href="/users/delete/<%= user._id %>"
-                class="btn btn-danger"
-                onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?')"
-                >🗑️ Xóa</a
-              >
+            <td style="padding: 6px; border-bottom: 1px solid #eee"><%= user.email %></td>
+            <td style="padding: 6px; border-bottom: 1px solid #eee"><%= user.firstName %></td>
+            <td style="padding: 6px; border-bottom: 1px solid #eee"><%= user.lastName %></td>
+            <td style="padding: 6px; border-bottom: 1px solid #eee"><%= user.address %></td>
+            <td style="padding: 6px; border-bottom: 1px solid #eee">
+              <a href="/users/edit/<%= user._id %>">Edit</a> |
+              <a href="/users/delete/<%= user._id %>" onclick="return confirm('Delete?')">Delete</a>
             </td>
           </tr>
           <% }) %>
         </tbody>
       </table>
       <% } else { %>
-      <div class="no-users">
-        <p>Chưa có người dùng nào. Hãy thêm người dùng đầu tiên!</p>
-      </div>
+        <div style="padding: 10px; color:#666">No users yet — <a href="/add">add one</a></div>
       <% } %>
     </div>
   </body>

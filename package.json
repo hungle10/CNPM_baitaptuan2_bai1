@@ -6,7 +6,8 @@
   "scripts": {
     "start": "nodemon --exec ts-node src/server.ts",
     "build": "tsc",
-    "serve": "node dist/server.js"
+    "serve": "node dist/server.js",
+    "migrate": "ts-node src/migrations/migrations_create_user.ts"
   },
   "keywords": [
     "express",
@@ -21,7 +22,8 @@
     "dotenv": "^16.4.7",
     "ejs": "^3.1.10",
     "express": "^4.19.2",
-    "mongoose": "^8.6.3"
+    "mongoose": "^8.6.3",
+    "bcryptjs": "^2.4.3"
   },
   "devDependencies": {
     "@types/body-parser": "^1.19.6",

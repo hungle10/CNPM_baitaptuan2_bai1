@@ -15,6 +15,14 @@ export const showAddUserForm = (req: Request, res: Response) => {
 export const createUser = async (req: Request, res: Response) => {
   try {
 
+    // require password when creating
+    if (!req.body.password) {
+      return res.status(400).render("addUser", {
+        errors: ["Mật khẩu không được để trống"],
+        user: req.body,
+      });
+    }
+
     const validation = userService.validateUserData(req.body);
     if (!validation.isValid) {
       return res.status(400).render("addUser", {
@@ -84,9 +92,10 @@ export const updateUser = async (req: Request, res: Response) => {
     const validation = userService.validateUserData(req.body);
     if (!validation.isValid) {
       const user = await userService.getUserById(req.params.id);
+      const userObj = user ? JSON.parse(JSON.stringify(user)) : null;
       return res.status(400).render("editUser", {
         errors: validation.errors,
-        user: { ...user?.toObject(), ...req.body },
+        user: { ...(userObj || {}), ...req.body },
       });
     }
 
@@ -97,9 +106,10 @@ export const updateUser = async (req: Request, res: Response) => {
     );
     if (emailExists) {
       const user = await userService.getUserById(req.params.id);
+      const userObj = user ? JSON.parse(JSON.stringify(user)) : null;
       return res.status(400).render("editUser", {
         errors: ["Email đã tồn tại"],
-        user: { ...user?.toObject(), ...req.body },
+        user: { ...(userObj || {}), ...req.body },
       });
     }
 
@@ -111,9 +121,10 @@ export const updateUser = async (req: Request, res: Response) => {
       error instanceof Error ? error.message : "Có lỗi xảy ra";
     try {
       const user = await userService.getUserById(req.params.id);
+      const userObj = user ? JSON.parse(JSON.stringify(user)) : null;
       res.status(500).render("editUser", {
         errors: [errorMessage],
-        user: { ...user?.toObject(), ...req.body },
+        user: { ...(userObj || {}), ...req.body },
       });
     } catch {
       res.redirect("/users");

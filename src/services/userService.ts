@@ -1,4 +1,5 @@
 import User, { IUser } from "../models/userModel";
+import bcrypt from "bcryptjs";
 
 export class UserService {
   /**
@@ -6,8 +7,21 @@ export class UserService {
    */
   async createUser(userData: Partial<IUser>): Promise<IUser> {
     try {
-      const user = await User.create(userData);
-      return user;
+      // hash password before saving
+      if (!userData.password) {
+        throw new Error("Password is required");
+      }
+      const salt = bcrypt.genSaltSync(10);
+      const hashed = bcrypt.hashSync(userData.password as string, salt);
+      const payload: any = { ...userData };
+      if (typeof payload.gender === "string") {
+        if (payload.gender === "1" || payload.gender === "true") payload.gender = true;
+        else if (payload.gender === "0" || payload.gender === "false") payload.gender = false;
+        else payload.gender = null;
+      }
+
+      const saved = await User.create({ ...payload, password: hashed });
+      return saved;
     } catch (error) {
       if (error instanceof Error) {
         throw new Error(`Không thể tạo user: ${error.message}`);
@@ -57,7 +71,19 @@ export class UserService {
     userData: Partial<IUser>
   ): Promise<IUser | null> {
     try {
-      const updatedUser = await User.findByIdAndUpdate(id, userData, {
+      // if password provided, hash it
+      const updatePayload: any = { ...userData };
+      if (typeof updatePayload.gender === "string") {
+        if (updatePayload.gender === "1" || updatePayload.gender === "true") updatePayload.gender = true;
+        else if (updatePayload.gender === "0" || updatePayload.gender === "false") updatePayload.gender = false;
+        else updatePayload.gender = null;
+      }
+      if (userData.password) {
+        const salt = bcrypt.genSaltSync(10);
+        updatePayload.password = bcrypt.hashSync(userData.password as string, salt);
+      }
+
+      const updatedUser = await User.findByIdAndUpdate(id, updatePayload, {
         new: true,
         runValidators: true,
       });
@@ -143,6 +169,11 @@ export class UserService {
       errors.push("Email không được để trống");
     } else if (!/^\S+@\S+\.\S+$/.test(userData.email)) {
       errors.push("Email không hợp lệ");
+    }
+
+    // password optional for update but required when creating via controller
+    if (userData.password && (userData.password as string).length < 6) {
+      errors.push("Mật khẩu phải có ít nhất 6 ký tự");
     }
 
     if (!userData.address || userData.address.trim().length === 0) {

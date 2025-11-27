@@ -10,75 +10,63 @@
         margin: 0;
         padding: 0;
         background-color: #f4f4f4;
-      }
-      .container {
-        max-width: 600px;
-        margin: 50px auto;
-        padding: 30px;
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-      h2 {
-        color: #333;
-        text-align: center;
-        margin-bottom: 30px;
-      }
-      .form-group {
-        margin-bottom: 20px;
-      }
-      label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-        color: #555;
-      }
-      input[type="text"],
-      input[type="email"],
-      textarea {
-        width: 100%;
-        padding: 12px;
-        border: 2px solid #ddd;
-        border-radius: 5px;
-        font-size: 16px;
-        box-sizing: border-box;
-        transition: border-color 0.3s;
-      }
-      input[type="text"]:focus,
-      input[type="email"]:focus,
-      textarea:focus {
-        outline: none;
-        border-color: #007bff;
-      }
-      textarea {
-        height: 80px;
-        resize: vertical;
-      }
-      .btn {
-        display: inline-block;
-        padding: 12px 24px;
-        margin: 10px 5px;
-        text-decoration: none;
-        border: none;
-        border-radius: 5px;
-        font-size: 16px;
-        cursor: pointer;
-        transition: background-color 0.3s;
-      }
-      .btn-success {
-        background: #28a745;
-        color: white;
-      }
-      .btn-success:hover {
-        background: #1e7e34;
-      }
-      .btn-secondary {
-        background: #6c757d;
-        color: white;
-      }
-      .btn-secondary:hover {
-        background: #545b62;
-      }
+      <div>
+        <h3>Thêm người dùng</h3>
+
+        <% if (typeof errors !== 'undefined' && errors && errors.length > 0) { %>
+        <div style="color: red; margin-bottom: 10px;">
+          <% errors.forEach(error => { %>
+          <div>- <%= error %></div>
+          <% }) %>
+        </div>
+        <% } %>
+
+        <form action="/add" method="POST">
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" value="<%= typeof user !== 'undefined' && user ? user.email || '' : '' %>" placeholder="Enter email">
+            </div>
+            <div class="form-group col-md-6">
+              <label for="password">Password</label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="Enter password">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="firstName">First Name</label>
+              <input type="text" class="form-control" id="firstName" name="firstName" value="<%= typeof user !== 'undefined' && user ? user.firstName || '' : '' %>" placeholder="First name">
+            </div>
+            <div class="form-group col-md-6">
+              <label for="lastName">Last Name</label>
+              <input type="text" class="form-control" id="lastName" name="lastName" value="<%= typeof user !== 'undefined' && user ? user.lastName || '' : '' %>" placeholder="Last name">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-md-4">
+              <label for="phonenumber">Phone</label>
+              <input type="text" class="form-control" id="phonenumber" name="phonenumber" value="<%= typeof user !== 'undefined' && user ? user.phonenumber || '' : '' %>" placeholder="Phone number">
+            </div>
+            <div class="form-group col-md-4">
+              <label for="address">Address</label>
+              <input type="text" class="form-control" id="address" name="address" value="<%= typeof user !== 'undefined' && user ? user.address || '' : '' %>" placeholder="Address">
+            </div>
+            <div class="form-group col-md-4">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" class="form-control">
+                <option selected value="">Choose...</option>
+                <option value="0">Male</option>
+                <option value="1">Female</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Save</button>
+          <a href="/users" class="btn btn-secondary">Back</a>
+        </form>
+      </div>
       .form-actions {
         text-align: center;
         margin-top: 30px;
@@ -99,7 +87,7 @@
   </head>
   <body>
     <div class="container">
-      <h2>➕ Thêm người dùng mới</h2>
+      <h2> Thêm người dùng mới</h2>
 
       <% if (typeof errors !== 'undefined' && errors && errors.length > 0) { %>
       <div class="error-messages">
@@ -114,7 +102,7 @@
 
       <form action="/add" method="POST">
         <div class="form-group">
-          <label for="firstName">👤 Tên:</label>
+          <label for="firstName"> Tên:</label>
           <input
             type="text"
             id="firstName"
@@ -138,7 +126,7 @@
         </div>
 
         <div class="form-group">
-          <label for="email">📧 Email:</label>
+          <label for="email">Email:</label>
           <input
             type="email"
             id="email"
@@ -150,7 +138,39 @@
         </div>
 
         <div class="form-group">
-          <label for="address">📍 Địa chỉ:</label>
+          <label for="password"> Mật khẩu:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            value="<%= typeof user !== 'undefined' && user ? user.password || '' : '' %>"
+            required
+            placeholder="Nhập mật khẩu..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phonenumber"> Số điện thoại:</label>
+          <input
+            type="text"
+            id="phonenumber"
+            name="phonenumber"
+            value="<%= typeof user !== 'undefined' && user ? user.phonenumber || '' : '' %>"
+            placeholder="Số điện thoại..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="gender"> Giới tính:</label>
+          <select id="gender" name="gender">
+            <option value="" <%= typeof user !== 'undefined' && user && (user.gender === null || typeof user.gender === 'undefined') ? 'selected' : '' %>>Chọn</option>
+            <option value="1" <%= typeof user !== 'undefined' && user && user.gender === true ? 'selected' : '' %>>Nữ</option>
+            <option value="0" <%= typeof user !== 'undefined' && user && user.gender === false ? 'selected' : '' %>>Nam</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Địa chỉ:</label>
           <textarea
             id="address"
             name="address"
@@ -162,8 +182,8 @@
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-success">💾 Lưu</button>
-          <a href="/users" class="btn btn-secondary">↩️ Quay lại</a>
+          <button type="submit" class="btn btn-success"> Lưu</button>
+          <a href="/users" class="btn btn-secondary"> Quay lại</a>
         </div>
       </form>
     </div>
